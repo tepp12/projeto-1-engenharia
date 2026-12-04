@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://lxnosh1ajfrp"]
+
+[ext_resource type="Script" uid="uid://cyvi60e6gkx4n" path="res://flappy_bird.gd" id="1_0xm6b"]
+[ext_resource type="PackedScene" uid="uid://du7hyyt73jqn2" path="res://src/gameplay/pipe.tscn" id="2_o48qr"]
+[ext_resource type="Texture2D" uid="uid://cxdmkb2rhk7le" path="res://recursos/bg/flappy_bird.png" id="2_wfc43"]
+[ext_resource type="PackedScene" uid="uid://8ixrvw42k622" path="res://src/gameplay/cat_bird.tscn" id="3_o48qr"]
+[ext_resource type="PackedScene" uid="uid://whyyvgx8oxa4" path="res://src/gameplay/ground.tscn" id="3_wfc43"]
+
+[node name="Node" type="Node" unique_id=1828689652]
+script = ExtResource("1_0xm6b")
+pipe_scene = ExtResource("2_o48qr")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=925213677]
+position = Vector2(320, 180)
+
+[node name="pipe" type="Sprite2D" parent="Node2D" unique_id=641009703]
+
+[node name="background" type="Sprite2D" parent="Node2D" unique_id=1362873826]
+scale = Vector2(0.4, 0.35573122)
+texture = ExtResource("2_wfc43")
+
+[node name="ground" parent="." unique_id=753546139 instance=ExtResource("3_wfc43")]
+z_index = 1
+position = Vector2(320, 294)
+scale = Vector2(1.24, 1)
+
+[node name="Control" type="Control" parent="." unique_id=1668060801]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_right = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bird" parent="." unique_id=797158100 instance=ExtResource("3_o48qr")]
+position = Vector2(320, 180)
+
+[node name="PipeTimer" type="Timer" parent="." unique_id=141568570]
+
+[connection signal="hit" from="ground" to="." method="_on_ground_hit"]
+[connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]

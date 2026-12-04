@@ -12,7 +12,7 @@ config_version=5
 
 config/name="parque kikky"
 config/version="0.0.1"
-run/main_scene="uid://yr1ewngoew6k"
+run/main_scene="uid://lxnosh1ajfrp"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://bmj4d4w5rurf2"
 
